@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11130f" />
+    <meta
+      name="description"
+      content="A wallet-safety dashboard for Stellar Mainnet."
+    />
+    <title>Help me — Stellar wallet safety</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Help me home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="3" fill="currentColor" />
+              <ellipse
+                cx="16"
+                cy="16"
+                rx="12"
+                ry="5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                transform="rotate(-35 16 16)"
+              />
+              <circle cx="25.6" cy="9.3" r="2" fill="currentColor" />
+            </svg>
+          </span>
+          <span>help me<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="network-indicator">
+            <span class="live-dot" aria-hidden="true"></span>
+            Stellar Mainnet · XLM
+          </span>
+          <a
+            class="docs-link"
+            href="https://stellarwalletskit.dev/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Wallet support
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A SAFER WAY TO SEND</p>
+            <h1>Pause. Check.<br /><span>Then send.</span></h1>
+            <p class="intro-description">
+              Review every detail, spot common red flags, and practice safely
+              on Stellar Mainnet before a transaction leaves your wallet.
+            </p>
+          </div>
+          <div class="orbit-art" aria-hidden="true">
+            <span class="orbit orbit-one"></span>
+            <span class="orbit orbit-two"></span>
+            <span class="orbit orbit-three"></span>
+            <span class="orbit-core"></span>
+            <span class="orbit-spark spark-one"></span>
+            <span class="orbit-spark spark-two"></span>
+            <span class="orbit-spark spark-three"></span>
+          </div>
+        </section>
+
+        <section class="dashboard" aria-label="Wallet dashboard">
+          <article class="wallet-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-label">YOUR WALLET</p>
+                <h2>Your wallet, in your control</h2>
+              </div>
+              <span class="secure-mark" title="Connection stays in your wallet">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M10 2.5 16 5v4.7c0 3.7-2.6 6.4-6 7.8-3.4-1.4-6-4.1-6-7.8V5l6-2.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                  />
+                  <path
+                    d="m7.5 9.9 1.7 1.7 3.4-3.5"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.4"
+                  />
+                </svg>
+                Self-custody
+              </span>
+            </div>
+
+            <div class="connection-panel">
+              <div class="connection-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M8.5 14.5 6.8 16.2a3.3 3.3 0 0 1-4.7-4.7l4-4a3.3 3.3 0 0 1 4.7 0"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="1.6"
+                  />
+                  <path
+                    d="m15.5 9.5 1.7-1.7a3.3 3.3 0 0 1 4.7 4.7l-4 4a3.3 3.3 0 0 1-4.7 0"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="1.6"
+                  />
+                  <path
+                    d="m8.5 12 7-0"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="1.6"
+                  />
+                </svg>
+              </div>
+              <div class="connection-copy">
+                <p class="connection-title" id="connection-title">Your wallet, your way</p>
+                <p class="connection-detail" id="connection-detail">
+                  Connect to see your Stellar address here.
+                </p>
+              </div>
+              <button
+                class="copy-button"
+                id="copy-address"
+                type="button"
+                aria-label="Copy wallet address"
+                disabled
+              >
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect
+                    x="7"
+                    y="7"
+                    width="9"
+                    height="10"
+                    rx="1.5"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                  />
+                  <path
+                    d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v7A1.5 1.5 0 0 0 5.5 14H7"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="1.4"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <div class="connect-row">
+              <div class="kit-button-wrap" id="wallet-kit-button"></div>
+              <p class="privacy-note">
+                <span aria-hidden="true">↳</span> You stay in control. We never
+                see your secret key.
+              </p>
+            </div>
+            <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+          </article>
+
+          <aside class="side-card">
+            <div class="side-card-top">
+              <span class="side-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M4 17.5 9 12l3.5 3.5L20 7.5"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.7"
+                  />
+                  <path
+                    d="M15.5 7.5H20V12"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.7"
+                  />
+                </svg>
+              </span>
+              <span class="side-kicker">MADE FOR STELLAR</span>
+            </div>
+            <h2>One connection.<br /><span>Every wallet.</span></h2>
+            <p>
+              xBull, Freighter, Lobstr, Hana, WalletConnect and more, all in one
+              place.
+            </p>
+            <div class="wallet-tags" aria-label="Compatible wallets">
+              <span>xBull</span>
+              <span>Freighter</span>
+              <span>Lobstr</span>
+              <span>+ more</span>
+            </div>
+            <a
+              class="learn-link"
+              href="https://stellarwalletskit.dev/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Explore supported wallets <span aria-hidden="true">→</span>
+            </a>
+          </aside>
+        </section>
+
+        <nav class="tool-tabs" role="tablist" aria-label="Wallet tools">
+          <button
+            class="tool-tab active"
+            id="tab-send"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="view-send"
+            data-view-target="send"
+          >
+            Send XLM
+          </button>
+          <button
+            class="tool-tab"
+            id="tab-buy"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="view-buy"
+            data-view-target="buy"
+          >
+            Buy XLM
+          </button>
+          <button
+            class="tool-tab"
+            id="tab-activity"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="view-activity"
+            data-view-target="activity"
+          >
+            Activity & notes
+          </button>
+          <button
+            class="tool-tab"
+            id="tab-practice"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="view-practice"
+            data-view-target="practice"
+          >
+            Practice mode
+          </button>
+        </nav>
+
+        <section
+          class="tool-view"
+          id="view-send"
+          role="tabpanel"
+          aria-labelledby="tab-send"
+          data-tool-view="send"
+        >
+          <div class="send-layout">
+            <article class="feature-card send-card">
+              <div class="feature-heading">
+                <div>
+                  <p class="card-label">STELLAR MAINNET PAYMENT</p>
+                  <h2>Send XLM</h2>
+                </div>
+                <span class="network-badge"><span></span> Real-value asset</span>
+              </div>
+              <p class="feature-description">
+                You’ll review the recipient, purpose, warnings, and fee before
+                your wallet is asked to sign.
+              </p>
+
+              <form id="send-form" novalidate>
+                <label class="field">
+                  <span>Choose a saved address <span class="optional">(optional)</span></span>
+                  <select id="recipient-contact">
+                    <option value="">Use a new address</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Recipient Stellar address</span>
+                  <input
+                    id="recipient-address"
+                    name="recipient"
+                    type="text"
+                    inputmode="text"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    placeholder="G…"
+                    maxlength="56"
+                    required
+                  />
+                </label>
+                <div class="field-row">
+                  <label class="field">
+                    <span>Amount</span>
+                    <div class="input-suffix">
+                      <input
+                        id="send-amount"
+                        name="amount"
+                        type="text"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        placeholder="0.00"
+                        maxlength="24"
+                        required
+                      />
+                      <span>XLM</span>
+                    </div>
+                  </label>
+                  <label class="field">
+                    <span>Label <span class="optional">(optional)</span></span>
+                    <input
+                      id="transaction-note"
+                      name="note"
+                      type="text"
+                      maxlength="80"
+                      placeholder="tuition, allowance…"
+                    />
+                  </label>
+                </div>
+                <label class="field">
+                  <span>Why are you sending?</span>
+                  <textarea
+                    id="send-purpose"
+                    name="purpose"
+                    rows="2"
+                    maxlength="240"
+                    placeholder="Briefly describe what this payment is for"
+                    required
+                  ></textarea>
+                </label>
+                <div class="send-preview" aria-live="polite">
+                  <span id="php-estimate">Peso estimate — set your rate below</span>
+                  <span id="food-estimate">Food days —</span>
+                </div>
+                <button class="primary-button" id="review-send" type="submit">
+                  Review send <span aria-hidden="true">→</span>
+                </button>
+                <p class="form-status" id="send-status" role="status" aria-live="polite"></p>
+              </form>
+            </article>
+
+            <div class="settings-stack">
+              <article class="feature-card">
+                <div class="feature-heading compact">
+                  <div>
+                    <p class="card-label">PERSONAL GUARDRAILS</p>
+                    <h2>Spending limits</h2>
+                  </div>
+                  <span class="settings-icon" aria-hidden="true">⌁</span>
+                </div>
+                <p class="feature-description">
+                  Local to this browser and wallet. Only confirmed sends made
+                  here are counted.
+                </p>
+                <form id="settings-form" class="settings-form">
+                  <label class="field">
+                    <span>Daily limit <span class="optional">(XLM)</span></span>
+                    <input
+                      id="daily-limit"
+                      type="text"
+                      inputmode="decimal"
+                      placeholder="No limit"
+                      maxlength="24"
+                    />
+                  </label>
+                  <label class="field">
+                    <span>Weekly limit <span class="optional">(XLM)</span></span>
+                    <input
+                      id="weekly-limit"
+                      type="text"
+                      inputmode="decimal"
+                      placeholder="No limit"
+                      maxlength="24"
+                    />
+                  </label>
+                  <p class="limit-summary" id="limit-summary">Connect a wallet to set limits.</p>
+                  <button class="subtle-button" type="submit">Save limits</button>
+                </form>
+              </article>
+
+              <article class="feature-card">
+                <div class="feature-heading compact">
+                  <div>
+                    <p class="card-label">YOUR CONTACTS</p>
+                    <h2>Trusted addresses</h2>
+                  </div>
+                </div>
+                <form id="contact-form" class="contact-form">
+                  <label class="field">
+                    <span>Contact name</span>
+                    <input id="contact-name" type="text" maxlength="40" placeholder="Name" required />
+                  </label>
+                  <label class="field">
+                    <span>Stellar address</span>
+                    <input
+                      id="contact-address"
+                      type="text"
+                      maxlength="56"
+                      autocomplete="off"
+                      autocapitalize="off"
+                      spellcheck="false"
+                      placeholder="G…"
+                      required
+                    />
+                  </label>
+                  <button class="subtle-button" type="submit">Save trusted address</button>
+                </form>
+                <ul class="contact-list" id="contact-list" aria-live="polite"></ul>
+              </article>
+
+              <article class="feature-card reality-card">
+                <p class="card-label">PESO REALITY VIEW</p>
+                <h2>A personal estimate</h2>
+                <p class="estimate-disclaimer">
+                  An estimate using only your rate; market price and provider quotes vary.
+                </p>
+                <form id="reality-form" class="reality-form">
+                  <label class="field">
+                    <span>Your XLM → PHP rate</span>
+                    <input
+                      id="xlm-php-rate"
+                      type="text"
+                      inputmode="decimal"
+                      placeholder="e.g. 7.50"
+                      maxlength="16"
+                    />
+                  </label>
+                  <label class="field">
+                    <span>Daily food budget <span class="optional">(PHP)</span></span>
+                    <input
+                      id="food-budget"
+                      type="text"
+                      inputmode="decimal"
+                      placeholder="e.g. 250"
+                      maxlength="16"
+                    />
+                  </label>
+                  <button class="subtle-button" type="submit">Save estimate settings</button>
+                </form>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="tool-view"
+          id="view-buy"
+          role="tabpanel"
+          aria-labelledby="tab-buy"
+          data-tool-view="buy"
+          hidden
+        >
+          <article class="feature-card buy-card">
+            <div class="feature-heading">
+              <div>
+                <p class="card-label">EXTERNAL FIAT ON-RAMP</p>
+                <h2>Buy XLM with PHP</h2>
+              </div>
+              <span class="network-badge"><span></span> Stellar Mainnet</span>
+            </div>
+            <p class="feature-description">
+              This app does not accept or hold pesos. Buy through a provider, then have the provider send native XLM
+              to your Mainnet address.
+            </p>
+
+            <div class="buy-caution" role="note">
+              <strong>Check before paying:</strong> GCash and PHP availability are not confirmed here and may vary by
+              location. Continue only if the provider's checkout explicitly offers your payment method and shows
+              <strong>XLM on Stellar</strong>. Never share your wallet secret key or recovery phrase.
+            </div>
+
+            <div class="buy-layout">
+              <section class="receive-card" aria-labelledby="receive-address-title">
+                <p class="card-label">YOUR PUBLIC RECEIVE ADDRESS</p>
+                <h3 id="receive-address-title">Stellar Mainnet address</h3>
+                <code class="funding-address" id="funding-address">Connect a Stellar Mainnet wallet to see its receive address.</code>
+                <div class="receive-actions">
+                  <button class="subtle-button" id="copy-funding-address" type="button" disabled>
+                    Copy address
+                  </button>
+                  <button class="subtle-button" id="refresh-balance" type="button" disabled>
+                    Refresh balance
+                  </button>
+                </div>
+                <div class="balance-readout">
+                  <span>Ledger balance</span>
+                  <strong id="mainnet-balance">Not connected</strong>
+                </div>
+                <p class="estimate-disclaimer">
+                  Balance is read from Stellar Mainnet. Spendable XLM can be lower because of account reserves and fees.
+                </p>
+                <p class="form-status" id="funding-status" role="status" aria-live="polite"></p>
+              </section>
+
+              <section class="buy-steps" aria-label="How to buy and receive XLM">
+                <p class="card-label">HOW IT WORKS</p>
+                <ol>
+                  <li>Connect your Stellar Mainnet wallet and copy the public address.</li>
+                  <li>Open the provider, select XLM, and paste the address as the destination.</li>
+                  <li>Confirm the quoted amount, fees, and Stellar network with the provider before paying.</li>
+                  <li>When the provider marks the transfer complete, refresh the ledger balance here.</li>
+                </ol>
+                <p class="estimate-disclaimer">
+                  A new Stellar account may need minimum funding to be created. Follow the provider's current instructions.
+                </p>
+                <a
+                  class="primary-button provider-link"
+                  href="https://transak.com/buy/xlm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Transak's XLM purchase page <span aria-hidden="true">↗</span>
+                </a>
+                <p class="estimate-disclaimer">
+                  Transak's checkout controls availability, identity checks, rates, and payment methods. This link does
+                  not guarantee GCash is supported in the Philippines.
+                </p>
+              </section>
+            </div>
+          </article>
+        </section>
+
+        <section
+          class="tool-view"
+          id="view-activity"
+          role="tabpanel"
+          aria-labelledby="tab-activity"
+          data-tool-view="activity"
+          hidden
+        >
+          <article class="feature-card activity-card">
+            <div class="feature-heading">
+              <div>
+                <p class="card-label">THIS WALLET · THIS BROWSER</p>
+                <h2>Activity & notes</h2>
+              </div>
+              <span class="activity-count" id="activity-count">0 confirmed</span>
+            </div>
+            <label class="field search-field">
+              <span>Search notes, recipient, or transaction hash</span>
+              <input id="history-search" type="search" placeholder="Search activity" />
+            </label>
+            <p class="feature-description">
+              Only confirmed sends count toward local spending totals. History
+              and notes stay in this browser.
+            </p>
+            <ul class="transaction-list" id="transaction-list" aria-live="polite"></ul>
+          </article>
+        </section>
+
+        <section
+          class="tool-view"
+          id="view-practice"
+          role="tabpanel"
+          aria-labelledby="tab-practice"
+          data-tool-view="practice"
+          hidden
+        >
+          <article class="feature-card practice-card">
+            <div class="practice-banner">
+              <div>
+                <p class="card-label">OFFLINE SIMULATION</p>
+                <h2>Practice spotting red flags</h2>
+                <p>
+                  This mode is separate from your wallet. Nothing is signed,
+                  submitted, or added to your spending totals.
+                </p>
+              </div>
+              <div class="fake-balance">
+                <span>FAKE BALANCE</span>
+                <strong>250 <small>XLM</small></strong>
+                <em>Simulation only</em>
+              </div>
+            </div>
+            <div class="quiz-grid">
+              <article class="quiz-card" data-quiz="address">
+                <p class="card-label">ADDRESS CHECK</p>
+                <h3>Looks familiar—would you send?</h3>
+                <p class="quiz-mono">Saved: G…A7KQ</p>
+                <p class="quiz-mono">Request: G…A7K9</p>
+                <p class="quiz-question">What should you do?</p>
+                <div class="quiz-actions">
+                  <button type="button" class="quiz-choice" data-answer="safe">Treat as trusted</button>
+                  <button type="button" class="quiz-choice" data-answer="scam">Stop and verify</button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+              </article>
+              <article class="quiz-card" data-quiz="message">
+                <p class="card-label">MESSAGE CHECK</p>
+                <h3>“Pay a verification fee now to unlock your prize.”</h3>
+                <p class="quiz-question">How would you classify this?</p>
+                <div class="quiz-actions">
+                  <button type="button" class="quiz-choice" data-answer="safe">Normal payment</button>
+                  <button type="button" class="quiz-choice" data-answer="scam">Scam warning signs</button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+              </article>
+            </div>
+          </article>
+        </section>
+
+        <section class="review-view" id="review-screen" aria-labelledby="review-title" hidden>
+          <article class="feature-card review-card">
+            <div class="feature-heading">
+              <div>
+                <p class="card-label">BEFORE YOU SIGN</p>
+                <h2 id="review-title" tabindex="-1">Review this Mainnet send</h2>
+              </div>
+              <span class="network-badge"><span></span> Mainnet</span>
+            </div>
+            <dl class="review-details">
+              <div><dt>From</dt><dd id="review-sender"></dd></div>
+              <div><dt>Recipient</dt><dd id="review-recipient"></dd></div>
+              <div><dt>Address check</dt><dd id="review-recipient-check"></dd></div>
+              <div><dt>Amount</dt><dd id="review-amount"></dd></div>
+              <div><dt>Purpose</dt><dd id="review-purpose"></dd></div>
+              <div><dt>Label</dt><dd id="review-note"></dd></div>
+              <div><dt>Estimated network fee</dt><dd id="review-fee"></dd></div>
+            </dl>
+            <div id="cooling-panel" class="cooling-panel" hidden>
+              <span class="cooling-icon" aria-hidden="true">◷</span>
+              <div>
+                <strong>Cooling-off pause</strong>
+                <p>Large sends wait 30 seconds before a transaction can be built.</p>
+              </div>
+              <span id="cooling-countdown" class="cooling-countdown" aria-live="polite"></span>
+            </div>
+            <div class="warning-panel" id="warning-panel" hidden>
+              <p class="card-label">PLEASE CHECK THESE WARNINGS</p>
+              <ul id="review-warnings"></ul>
+            </div>
+            <p class="review-disclaimer">
+              This sends real-value XLM on Stellar Mainnet. Transfers cannot be reversed. Your wallet will show the
+              transaction details again before it signs.
+            </p>
+            <label class="mainnet-ack">
+              <input id="mainnet-ack" type="checkbox" />
+              <span>I verified the recipient and understand this is a real, irreversible Mainnet payment.</span>
+            </label>
+            <div class="review-actions">
+              <button class="subtle-button" id="cancel-review" type="button">Cancel and edit</button>
+              <button class="primary-button" id="confirm-send" type="button" disabled>
+                <span id="confirm-label">Confirm in wallet</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="form-status" id="review-status" role="status" aria-live="polite"></p>
+          </article>
+        </section>
+
+        <section class="bottom-strip" aria-label="About this connection">
+          <div class="bottom-note">
+            <span class="bottom-symbol" aria-hidden="true">✳</span>
+            <span>Built on Stellar</span>
+          </div>
+          <span class="strip-divider" aria-hidden="true"></span>
+          <p>Fast, open payments for everyone, everywhere.</p>
+          <a href="https://stellar.org/" target="_blank" rel="noreferrer">
+            Discover Stellar <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+      </main>
+
+      <footer>
+        <span>DIKOLAM <span class="footer-dot">·</span> HELP ME</span>
+        <span>Stellar Mainnet · Wallet keys stay with you</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
